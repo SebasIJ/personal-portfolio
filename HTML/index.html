@@ -9,9 +9,82 @@
             background-image: url(Images/Site/SiteBackground.PNG);
             background-repeat: repeat;
         }
+        header{
+            background-color: rgb(56, 69, 89);
+            padding: 25px;
+            border-radius: 10px;
+        }
+        footer{
+            background-color: rgb(56, 69, 89);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .main{
+            display: flex;
+            flex-direction: column;
+        }
+        nav{
+            display: flex;
+            padding: 25px;
+            align-content: space-between;
+            justify-content: space-between;
+            background-color: black;
+            border-radius: 10px;
+        }
+        h1, p, a{
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .content{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .profile{
+            grid-column: span 3;
+        }
     </style>
 </head>
 <body>
-    
+    <header>
+        <h1>Portfolio</h1>
+    </header>
+    <div class="main">
+        <nav>
+            <a href="index.html" target="_self">Home</a>
+            <a href="about.html" target="_self">About</a>
+            <a href="about.html" target="_self">Skills</a>
+            <a href="projects.html" target="_self">Projects</a>
+            <a href="game.html" target="_self">Game</a>
+            <a href="contact.html" target="_self">Contact</a>
+        </nav>
+        <div class="content">
+            <div class="profile">
+                <div class="text">
+                    <h2>Sebastian Igua Jimenez</h2>
+                    <h3>Video Game Development Student</h3>
+                    <p>Student from Colombia developing his skills in coding and other aspects of the game development and design cycle.</p>
+                </div>
+                <img src="" alt="Sebastian Avatar">
+            </div>
+            <div class="skills">
+                <h3>Skills</h3>
+                <button></button>
+            </div>
+            <div class="projects">
+                <h3>Projects</h3>
+                <img src="" alt="ProjectReel">
+                <button></button>
+            </div>
+            <div class="contact">
+                <h3>Contact</h3>
+                <button></button>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>Sebastian Igua Jimenez</p>
+    </footer>
 </body>
 </html>
