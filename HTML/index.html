@@ -13,6 +13,9 @@
             background-color: rgb(56, 69, 89);
             padding: 25px;
             border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         footer{
             background-color: rgb(56, 69, 89);
@@ -27,7 +30,6 @@
         nav{
             display: flex;
             padding: 25px;
-            align-content: space-between;
             justify-content: space-between;
             background-color: black;
             border-radius: 10px;
@@ -40,15 +42,26 @@
         .content{
             display: grid;
             grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 25px;
         }
         .profile{
+            display: flex;
             grid-column: span 3;
+            padding: 25px;
+            background-color: rgb(19, 106, 80);
+            border-radius: 10px;
+            border: 20px solid rgb(33, 47, 48);
+            justify-content: space-between;
+            align-items: center;
+            color: white;
         }
     </style>
 </head>
 <body>
     <header>
         <h1>Portfolio</h1>
+        <img src="Images/Site/BotSitPC.PNG" alt="portfolio mascot banner">
     </header>
     <div class="main">
         <nav>
@@ -65,8 +78,9 @@
                     <h2>Sebastian Igua Jimenez</h2>
                     <h3>Video Game Development Student</h3>
                     <p>Student from Colombia developing his skills in coding and other aspects of the game development and design cycle.</p>
+                    <button>Learn More</button>
                 </div>
-                <img src="" alt="Sebastian Avatar">
+                <img src="Images/Site/Avatar.PNG" alt="Sebastian Avatar">
             </div>
             <div class="skills">
                 <h3>Skills</h3>
