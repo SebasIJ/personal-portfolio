@@ -17,6 +17,10 @@
             justify-content: space-between;
             align-items: center;
         }
+        header > img{
+            width: 200px;
+            height: 200px;
+        }
         footer{
             background-color: rgb(56, 69, 89);
             padding: 25px;
@@ -56,6 +60,38 @@
             align-items: center;
             color: white;
         }
+        .profile > img{
+            width: 150px;
+            height: 150px;
+        }
+        .text > button{
+            padding: 15px;
+            border: none;
+            background-color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .card{
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            background-color: rgb(19, 106, 80);
+            border-radius: 10px;
+            border: 20px solid rgb(33, 47, 48);
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            color: white;
+            gap: 15px;
+        }
+        .card > button{
+            padding: 30px;
+            border: none;
+            background-color: white;
+            border-radius: 20px;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -82,17 +118,17 @@
                 </div>
                 <img src="Images/Site/Avatar.PNG" alt="Sebastian Avatar">
             </div>
-            <div class="skills">
-                <h3>Skills</h3>
+            <div class="card">
+                <h2>Skills</h2>
                 <button></button>
             </div>
-            <div class="projects">
-                <h3>Projects</h3>
+            <div class="card">
+                <h2>Projects</h2>
                 <img src="" alt="ProjectReel">
                 <button></button>
             </div>
-            <div class="contact">
-                <h3>Contact</h3>
+            <div class="card">
+                <h2>Contact</h2>
                 <button></button>
             </div>
         </div>
