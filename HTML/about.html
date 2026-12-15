@@ -18,8 +18,8 @@
             align-items: center;
         }
         header > img{
-            width: 200px;
-            height: 200px;
+            width: 150px;
+            height: 150px;
         }
         footer{
             background-color: rgb(56, 69, 89);
@@ -42,10 +42,52 @@
             gap: 20px;
             text-align: center;
         }
-        h1, p, a{
+        h1, p, a, h3, ul{
             color: white;
             text-decoration: none;
             font-weight: bold;
+        }
+        .content{
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 25px;
+        }
+        .mainCard{
+            display: flex;
+            grid-column: span 2;
+            padding: 25px;
+            background-color: rgb(19, 106, 80);
+            border-radius: 10px;
+            border: 20px solid rgb(33, 47, 48);
+            justify-content: space-between;
+            align-items: center;
+            line-height: 2.0;
+            color: white;
+        }
+        .cardInfo{
+            width: 50%;
+        }
+        .smallCard{
+            display: flex;
+            padding: 25px;
+            background-color: rgb(19, 106, 80);
+            border-radius: 10px;
+            border: 20px solid rgb(33, 47, 48);
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            color: white;
+            gap: 15px;
+            line-height: 3.0;
+        }
+        .mainCard > img{
+            width: 300px;
+            height: 300px;
+        }
+        .smallCard > img{
+            width: 200px;
+            height: 200px;
         }
     </style>
 </head>
@@ -72,9 +114,9 @@
                     <p>I come from Colombia, where I finished my education up to the high school level 
                     and began studies in computer engineering before coming to Canada pursuing a path 
                     better aligned with my goal of video game development. Currently about to graduate 
-                    from Conputer Science-Video Game Programming at LaSalle College</p>
-                    <img src="Images/Site/BotPhone.PNG" alt="Site mascot with phone">
-                </div>               
+                    from Conputer Science-Video Game Programming at LaSalle College</p>                    
+                </div>
+                <img src="Images/Site/BotPhone.PNG" alt="Site mascot with phone">               
             </div>
 
             <div class="smallCard">

@@ -18,8 +18,8 @@
             align-items: center;
         }
         header > img{
-            width: 200px;
-            height: 200px;
+            width: 150px;
+            height: 150px;
         }
         footer{
             background-color: rgb(56, 69, 89);
@@ -43,6 +43,65 @@
             color: white;
             text-decoration: none;
             font-weight: bold;
+        }
+        .content{
+            display: flex;
+            align-items: center;
+            text-align: center;
+            align-self: center;
+            justify-content: space-between;
+            width: 90%;
+            padding: 15px;
+        }
+        #rules, #info{
+            padding: 25px;
+            background-color: rgb(19, 106, 80);
+            border-radius: 10px;
+            border: 20px solid rgb(33, 47, 48);
+            color: white;
+        }
+        #info > img{
+            height: 200px;
+            width: 200px;
+        }
+        #game{
+            width: 500px;
+            height: 400px;
+            background-color: black;
+            border: 10px solid white;
+        }
+        #LPaddle{
+            width: 20px;
+            height: 100px;
+            background-color: white;
+            position: absolute;
+        }
+        #RPaddle{
+            width: 20px;
+            height: 100px;
+            background-color: white;
+            position: absolute;
+        }
+        #Glass{
+            width: 20px;
+            height: 100px;
+            background-color: lightblue;
+            position: absolute;
+        }
+        #Ball{
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50px;
+            position: absolute;
+        }
+        button{
+            padding: 15px;
+            border: none;
+            background-color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -80,6 +139,7 @@
 
             <div id="info">
                 <p>Score: <span id="score">0</span></p>
+                <button>Play</button><br>
                 <img src="Images/Site/BotSit.PNG" alt="Site mascot sitting">
             </div>
 

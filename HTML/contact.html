@@ -18,8 +18,8 @@
             align-items: center;
         }
         header > img{
-            width: 200px;
-            height: 200px;
+            width: 150px;
+            height: 150px;
         }
         footer{
             background-color: rgb(56, 69, 89);
@@ -47,6 +47,45 @@
             text-decoration: none;
             font-weight: bold;
         }
+        .content{
+            display: flex;
+            gap: 15px;
+            padding: 25px;
+            width: 100%;
+        }
+        .InfoCard{
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            width: 20%;
+            padding: 25px;
+            border: 20px solid rgb(33, 47, 48);
+            border-radius: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+        .InfoCard > p{
+            color: black;
+        }
+        .logoLinks{
+            margin-top: 20px;
+            display: flex;
+            gap: 50px;
+        }
+        .logoLinks > img{
+            width: 50px;
+            height: 50px;
+        }
+        .ContactForm{
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            width: 65%;
+            padding: 25px;
+            border: 20px solid rgb(33, 47, 48);
+            border-radius: 20px;
+            justify-content: center;
+        }
     </style>
 </head>
 <body>
@@ -69,8 +108,10 @@
             <div class="InfoCard">
                 <h2>Sebastian Igua Jimenez</h2>
                 <p>sebastianiguaj@gmail.com</p>
-                <img src="" alt="github" id="github">
-                <img src="" alt="itch.io" id="itch">
+                <div class="logoLinks">
+                    <img src="Images/Site/GitHub_Invertocat_Black.png" alt="github" id="github">
+                    <img src="Images/Site/itchio-logo-textless-black.png" alt="itch.io" id="itch">
+                </div>               
             </div>
 
             <div class="ContactForm">
@@ -84,7 +125,7 @@
                 <label>Subject</label>
                 <input type="text" id="subject">
                 <p id="subjectValid"></p>
-                <label>Message</label>
+                <label>Message</label><br>
                 <textarea id="message"></textarea>
                 <p id="messageValid"></p>
                 <button>Submit</button>

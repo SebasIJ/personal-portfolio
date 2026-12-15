@@ -18,8 +18,8 @@
             align-items: center;
         }
         header > img{
-            width: 200px;
-            height: 200px;
+            width: 150px;
+            height: 150px;
         }
         footer{
             background-color: rgb(56, 69, 89);
@@ -46,6 +46,24 @@
             color: white;
             text-decoration: none;
             font-weight: bold;
+        }
+        .content{
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+        .projectPhoto{
+            background-color: white;
+        }
+        #ProjectView{
+            display: flex;
+            border-radius: 15px;
+            align-items: center;
+            gap: 20px;
+            justify-content: space-between;
+            background-color: white;
+            padding: 25px;
         }
     </style>
 </head>
@@ -109,8 +127,8 @@
             <div id="ProjectView">
                 <img src="" alt="Selected project screenshot">
                 <div>
-                    <h2 id="title"></h2>
-                    <p id="description"></p>
+                    <h2 id="title">Dimensional Curse</h2>
+                    <p id="description">A simple platforming game where the player is able to switch between a 2d and a 3d camera perspective</p>
                     <a href="">Repository</a>
                     <a href="">Gameplay</a>
                 </div>
