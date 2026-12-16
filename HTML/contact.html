@@ -75,6 +75,7 @@
         .logoLinks > img{
             width: 50px;
             height: 50px;
+            cursor: pointer;
         }
         .ContactForm{
             background-color: white;
@@ -85,6 +86,9 @@
             border: 20px solid rgb(33, 47, 48);
             border-radius: 20px;
             justify-content: center;
+        }
+        .ContactForm > p{
+            color: red;
         }
     </style>
 </head>
@@ -117,23 +121,90 @@
             <div class="ContactForm">
                 <h2>Contact me:</h2>
                 <label>Full Name</label>
-                <input type="text" id="name">
+                <input type="text" id="name" required>
                 <p id="nameValid"></p>
                 <label>Email</label>
-                <input type="email" id="email">
+                <input type="email" id="email" required>
                 <p id="mailValid"></p>
                 <label>Subject</label>
-                <input type="text" id="subject">
+                <input type="text" id="subject" required>
                 <p id="subjectValid"></p>
                 <label>Message</label><br>
-                <textarea id="message"></textarea>
+                <textarea id="message" required></textarea>
                 <p id="messageValid"></p>
-                <button>Submit</button>
+                <button id="submitBtn">Submit</button>
             </div>
         </div>
     </div>
     <footer>
         <p>Sebastian Igua Jimenez</p>
     </footer>
+
+    <script>
+        let name = document.getElementById("name");
+        let email = document.getElementById("email");
+        let subject = document.getElementById("subject");
+        let message = document.getElementById("message");
+
+        let nValid = document.getElementById("nameValid");
+        let eValid = document.getElementById("mailValid");
+        let sValid = document.getElementById("subjectValid");
+        let mValid = document.getElementById("messageValid");
+
+        let submit = document.getElementById("submitBtn");
+
+        submit.addEventListener("click", function(){
+
+            let valid = true;
+            const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if(!name.value == ""){
+                nValid.textContent = "";
+            }
+            else{
+                valid = false;
+                nValid.textContent = "Please enter your name";
+            }
+            if(pattern.test(email.value)){
+                eValid.textContent = "";
+            }
+            else{
+                valid = false;
+                eValid.textContent = "Please enter a valid email";
+            }
+            if(!subject.value == ""){
+                sValid.textContent = "";
+            }
+            else{
+                valid = false;
+                sValid.textContent = "Please enter a subject";
+            }
+            if(!message.value == ""){
+                mValid.textContent = "";
+            }
+            else{
+                valid = false;
+                mValid.textContent = "Please enter your message"
+            }
+
+            if(valid){
+                alert("Your message was submited");
+            }
+            
+
+        })
+
+        let itchBtn = document.getElementById("itch");
+        let gitBtn = document.getElementById("github");
+
+        itchBtn.addEventListener("click", function(){
+            window.open("https://sebastian-igua.itch.io/", "_blank");
+        })
+
+        gitBtn.addEventListener("click", function(){
+            window.open("https://github.com/SebasIJ", "_blank");
+        })
+
+    </script>
 </body>
 </html>

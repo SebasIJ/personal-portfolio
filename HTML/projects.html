@@ -42,7 +42,7 @@
             gap: 20px;
             text-align: center;
         }
-        h1, p, a{
+        h1, a, p{
             color: white;
             text-decoration: none;
             font-weight: bold;
@@ -52,18 +52,48 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 15px;
             padding: 20px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
         }
         .projectPhoto{
+            display: flex;
+            flex-direction: column;
             background-color: white;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid black;
+        }
+        .projectPhoto > img{
+            width: 400px;
+            height: 225px;
+            border: 5px solid black;
         }
         #ProjectView{
-            display: flex;
+            display: none;
             border-radius: 15px;
             align-items: center;
             gap: 20px;
-            justify-content: space-between;
-            background-color: white;
+            justify-content: space-around;
+            background-color: rgb(117, 127, 172);
             padding: 25px;
+            color: black;
+        }
+        #ProjectView > img{
+            width: 622px;
+            height: 350px;
+            border: 5px solid black;
+        }
+        #description, #engine{
+            color: black;
+            margin-bottom: 30px;
+        }
+        #repoLink, #gameplayLink{
+            padding: 10px;
+            background-color: black;
+            border-radius: 15px;
+            margin-right: 20px;
         }
     </style>
 </head>
@@ -84,58 +114,63 @@
         </nav>
         <div class="content">
 
-            <div class="projectPhoto" id="homeRunLauncher">
-                <img src="" alt="Home Run Launcher Screenshot">
+            <div class="projectPhoto" id="HomeRunLauncher">
+                <img src="Images/Projects/Home Run Launcher.png" alt="Home Run Launcher Screenshot">
                 <h3></h3>
             </div>
 
-            <div class="projectPhoto" id="dimensionalCurse">
-                <img src="" alt="Dimensional Curse Screenshot">
+            <div class="projectPhoto" id="DimensionalCurse">
+                <img src="Images/Projects/Dimensional Curse.png" alt="Dimensional Curse Screenshot">
                 <h3></h3>
             </div>
 
             <div class="projectPhoto" id="Z03SCAPE">
-                <img src="" alt="Z03 Screenshot">
+                <img src="Images/Projects/Z03SCAPE.png" alt="Z03 Screenshot">
                 <h3></h3>
             </div>
 
             <div class="projectPhoto" id="TimeBoom">
-                <img src="" alt="Time Boom Screenshot">
+                <img src="Images/Projects/Time Boom.png" alt="Time Boom Screenshot">
                 <h3></h3>
             </div>
 
             <div class="projectPhoto" id="RollingWare">
-                <img src="" alt="Rolling Ware Screenshot">
+                <img src="Images/Projects/RollingWare.png" alt="Rolling Ware Screenshot">
                 <h3></h3>
             </div>
 
             <div class="projectPhoto" id="CMDCrawler">
-                <img src="" alt="CMD Screenshot">
+                <img src="Images/Projects/Dungeon Crawler.png" alt="CMD Screenshot">
                 <h3></h3>
             </div>
 
             <div class="projectPhoto" id="ShopQuest">
-                <img src="" alt="Shop Quest Screenshot">
+                <img src="Images/Projects/ShopQuest.png" alt="Shop Quest Screenshot">
                 <h3></h3>
             </div>
 
             <div class="projectPhoto" id="BattleTest">
-                <img src="" alt="Batle test Screenshot">
+                <img src="Images/Projects/Battle Test.png" alt="Batle test Screenshot">
                 <h3></h3>
             </div>
 
-            <div id="ProjectView">
-                <img src="" alt="Selected project screenshot">
-                <div>
-                    <h2 id="title">Dimensional Curse</h2>
-                    <p id="description">A simple platforming game where the player is able to switch between a 2d and a 3d camera perspective</p>
-                    <a href="">Repository</a>
-                    <a href="">Gameplay</a>
-                </div>
-            </div>
+            
 
         </div>
     </div>
+
+    <div id="ProjectView">
+        <img src="Images/Projects/Dimensional Curse.png" alt="Selected project screenshot">
+        <div>
+            <h2 id="title">Dimensional Curse</h2>
+            <p id="description">A simple platforming game where the player is able to switch between a 2d and a 3d camera perspective</p>
+            <p id="engine">Made in: Unity</p>
+            <a href="" id="repoLink">Repository</a>
+            <a href="" id="gameplayLink">Gameplay</a>
+        </div>
+    </div>
+    
+
     <footer>
         <p>Sebastian Igua Jimenez</p>
     </footer>

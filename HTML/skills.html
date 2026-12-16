@@ -66,31 +66,35 @@
             grid-template-columns: repeat(2, 1fr);
         }
         #conceptTab{
-            background-color: black;
+            background-color:  rgb(12, 62, 47);
             padding: 15px;
             border-radius: 10px;
             margin-right: 10px;
             font-weight: bold;
             font-size: 25px;
+            cursor: pointer;
         }
         #toolTab{
-            background-color: white;
+            background-color: rgb(50, 206, 159);;
             padding: 15px;
             border-radius: 10px;
             margin-right: 10px;
             color: black;
             font-weight: bold;
             font-size: 25px;
+            cursor: pointer;
         }
         #concepts{
+            display: block;
             grid-column: span 2;
-            background-color: black;
+            background-color: rgb(12, 62, 47);
             padding: 15px;
             border-radius: 10px;
         }
         #tools{
+            display: none;
             grid-column: span 2;
-            background-color: white;
+            background-color: rgb(50, 206, 159);;
             padding: 15px;
             color: black;
             border-radius: 10px;
@@ -119,25 +123,25 @@
                     <div id="conceptTab">Programing Concepts</div>
                     <div id="toolTab">Development Tools</div>
                     <div id="concepts">
-                    <ul>
-                        <li>Variables</li>
-                        <li>Operators</li>
-                        <li>Conditional Statements</li>
-                        <li>Loops</li>
-                        <li>Arrays and Lists</li>
-                        <li>Objects</li>
-                        <li>Classes</li>
-                    </ul>
-                </div>
+                        <ul>
+                            <li>Variables</li>
+                            <li>Operators</li>
+                            <li>Conditional Statements</li>
+                            <li>Loops</li>
+                            <li>Arrays and Lists</li>
+                            <li>Objects</li>
+                            <li>Classes</li>
+                        </ul>
+                    </div>
 
-                <div id="tools">
-                    <ul>
-                        <li>Unity Engine</li>
-                        <li>Visual Studio</li>
-                        <li>Visual Studio Code</li>
-                        <li>Github Desktop</li>
-                    </ul>
-                </div>
+                    <div id="tools">
+                        <ul>
+                            <li>Unity Engine</li>
+                            <li>Visual Studio</li>
+                            <li>Visual Studio Code</li>
+                            <li>Github Desktop</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
             <img src="" alt="">
@@ -146,5 +150,25 @@
     <footer>
         <p>Sebastian Igua Jimenez</p>
     </footer>
+
+    <script>
+
+        let tab1 = document.getElementById("conceptTab");
+        let tab2 = document.getElementById("toolTab");
+        let concepts = document.getElementById("concepts");
+        let tools = document.getElementById("tools");
+
+
+        tab1.addEventListener("click", function(){
+            concepts.style.display = "block";
+            tools.style.display = "none";
+        });
+
+        tab2.addEventListener("click", function(){
+            concepts.style.display = "none";
+            tools.style.display = "block";
+        });
+
+    </script>
 </body>
 </html>
