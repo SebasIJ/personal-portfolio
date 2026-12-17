@@ -84,6 +84,17 @@
             text-align: center;
             color: white;
             gap: 15px;
+            cursor: pointer;
+        }
+        #hover{
+            display: flex;
+            grid-column: span 3;
+            padding: 15px;
+            border-radius: 10px;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            height: 150px;
         }
     </style>
 </head>
@@ -91,7 +102,8 @@
     <header>
         <h1>Portfolio</h1>
         <p id="welcome"></p>
-        <img src="Images/Site/BotSitPC.PNG" alt="portfolio mascot banner">
+        <h1 id="welcome"></h1>
+        <img src="Images/Site/BotSitPC.PNG" alt="portfolio mascot banner" id="welcomeBot">
     </header>
     <div class="main">
         <nav>
@@ -108,23 +120,144 @@
                     <h2>Sebastian Igua Jimenez</h2>
                     <h3>Video Game Development Student</h3>
                     <p>Student from Colombia developing his skills in coding and other aspects of the game development and design cycle.</p>
-                    <button>Learn More</button>
+                    <button id="abtBtn">Learn More</button>
                 </div>
                 <img src="Images/Site/Avatar.PNG" alt="Sebastian Avatar">
             </div>
-            <div class="card">
+            
+            <div class="card" id="skill">
                 <h2>Skills</h2>
             </div>
-            <div class="card">
+            <div class="card" id="project">
                 <h2>Projects</h2>
             </div>
-            <div class="card">
+            <div class="card" id="contact">
                 <h2>Contact</h2>
+            </div>
+
+            <div id="hover">                
             </div>
         </div>
     </div>
     <footer>
         <p>Sebastian Igua Jimenez</p>
     </footer>
+
+    <script>
+        let skillCard = document.getElementById("skill");
+        let projectCard = document.getElementById("project");
+        let contactCard = document.getElementById("contact");
+
+        let preview = document.getElementById("hover");
+
+        skillCard.addEventListener("mouseenter", function(){
+
+            let preText = document.createElement("h3");
+            preText.id = "pretext";
+            preText.style.width = "100%"
+            preText.style.textAlign = "center"
+            preText.textContent = "Skilled mainly in C# and the Unity engine, among other things"
+            preview.appendChild(preText);
+            preview.style.backgroundColor = "black";
+
+        })
+        skillCard.addEventListener("mouseleave", function(){
+
+            document.getElementById("pretext").remove();
+            preview.style.backgroundColor = "transparent";
+
+        })
+        skillCard.addEventListener("click", function(){
+
+            window.location.href = "skills.html"
+
+        })
+
+        contactCard.addEventListener("mouseenter", function(){
+
+            let preText = document.createElement("h3");
+            preText.id = "pretext";
+            preText.style.width = "100%"
+            preText.style.textAlign = "center"
+            preText.textContent = "Contact at sebastianiguaj@gmail.com or click for more options"
+            preview.appendChild(preText);
+            preview.style.backgroundColor = "black";
+
+        })
+        contactCard.addEventListener("mouseleave", function(){
+
+            document.getElementById("pretext").remove();
+            preview.style.backgroundColor = "transparent";
+
+        })
+        contactCard.addEventListener("click", function(){
+
+            window.location.href = "contact.html"
+
+        })
+
+        projectCard.addEventListener("mouseenter", function(){
+
+            let preText = document.createElement("img");
+            preText.id = "img1";
+            preText.style.width = "231px"
+            preText.style.height = "130px"
+            preText.src="Images/Projects/Z03SCAPE.PNG"
+            preview.appendChild(preText);
+
+            let preText2 = document.createElement("img");
+            preText2.id = "img2";
+            preText2.style.width = "231px"
+            preText2.style.height = "130px"
+            preText2.src="Images/Projects/Dimensional Curse.PNG"
+            preview.appendChild(preText2);
+
+            let preText3 = document.createElement("img");
+            preText3.id = "img3";
+            preText3.style.width = "231px"
+            preText3.style.height = "130px"
+            preText3.src="Images/Projects/Time Boom.PNG"
+            preview.appendChild(preText3);
+
+            preview.style.backgroundColor = "black";
+
+        })
+        projectCard.addEventListener("mouseleave", function(){
+
+            document.getElementById("img1").remove();
+            document.getElementById("img2").remove();
+            document.getElementById("img3").remove();
+            preview.style.backgroundColor = "transparent";
+
+        })
+        projectCard.addEventListener("click", function(){
+
+            window.location.href = "projects.html"
+
+        })
+
+        let button = document.getElementById("abtBtn");
+        button.addEventListener("click", function(){
+            window.location.href = "about.html"
+        })
+
+        let botButton = document.getElementById("welcomeBot");
+        let welMessage = document.getElementById("welcome");
+        botButton.addEventListener("mouseenter", function(){
+
+            welMessage.textContent = "Welcome World!"
+            welMessage.style.fontSize = "40px";
+            welMessage.style.width = "100%"
+            welMessage.style.textAlign = "center"
+
+        })
+        botButton.addEventListener("mouseleave", function(){
+
+            welMessage.textContent = "";
+
+        })
+
+
+    </script>
 </body>
 </html>
