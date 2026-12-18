@@ -69,28 +69,30 @@
             height: 400px;
             background-color: black;
             border: 10px solid white;
+            position: relative;
+            overflow: hidden;
         }
         #LPaddle{
-            width: 20px;
+            width: 10px;
             height: 100px;
             background-color: white;
             position: absolute;
         }
         #RPaddle{
-            width: 20px;
+            width: 10px;
             height: 100px;
             background-color: white;
             position: absolute;
         }
         #Glass{
             width: 20px;
-            height: 100px;
+            height: 75px;
             background-color: lightblue;
             position: absolute;
         }
         #Ball{
-            width: 20px;
-            height: 20px;
+            width: 10px;
+            height: 10px;
             background-color: white;
             border-radius: 50px;
             position: absolute;
@@ -139,7 +141,7 @@
 
             <div id="info">
                 <p>Score: <span id="score">0</span></p>
-                <button>Play</button><br>
+                <button onclick="Start()">Play</button><br>
                 <img src="Images/Site/BotSit.PNG" alt="Site mascot sitting">
             </div>
 
@@ -148,5 +150,142 @@
     <footer>
         <p>Sebastian Igua Jimenez</p>
     </footer>
+
+    <script>
+
+        let game = document.getElementById("game");
+        let lPaddle = document.getElementById("LPaddle");
+        let rPaddle = document.getElementById("RPaddle");
+        let ball = document.getElementById("Ball");
+        let glass = document.getElementById("Glass");
+        let scoreT = document.getElementById("score");
+
+        let ballX = 250;
+        let ballY = 200;
+        let speedX = 2;
+        let speedY = 2;
+        
+        let glassX = 250;
+        let glassY = 200;
+
+        let lX = 10;
+        let lY = 200;
+        let rX = 480;
+        let rY = 200;
+
+        let upL = false;
+        let downL = false;
+        let upR = false;
+        let downR = false;
+
+        let actGlass = false;
+
+        let score = 0;
+
+        let frames;
+        let play = false
+
+        document.onkeydown = function(e) {
+            if(e.key === "ArrowUp") upR = true;
+            if(e.key === "ArrowDown") downR = true;
+            if(e.key === "ArrowUp") e.preventDefault();
+            if(e.key === "ArrowDown") e.preventDefault();
+            if(e.key === "w") upL = true;
+            if(e.key === "s") downL = true;
+        };
+        document.onkeyup = function(e) {
+            if(e.key === "ArrowUp") upR = false;
+            if(e.key === "ArrowDown") downR = false;
+            if(e.key === "w") upL = false;
+            if(e.key === "s") downL = false;
+        };
+
+        function Start(){
+            cancelAnimationFrame(frames);
+
+            rY = 200;
+            lY = 200;
+            ballX = 250;
+            ballY = 200;
+            score = 0;
+            scoreT.innerText = score;
+
+            upR = false;
+            downR = false;
+            upL = false;
+            downL = false;
+
+            ball.style.left = ballX + "px";
+            ball.style.top = ballY + "px";
+            lPaddle.style.left = lX + "px";
+            lPaddle.style.top = lY + "px";
+            rPaddle.style.left = rX + "px";
+            rPaddle.style.top = rY + "px";
+
+            actGlass = false;
+            glass.style.backgroundColor = "transparent";
+            play = true;
+            Gameplay();
+        }
+
+        function Gameplay(){
+
+            if(!play) return;
+
+            ballX += speedX;
+            ballY += speedY;
+            if(ballY < 0 || ballY > 390) speedY = -speedY;
+            if(ballX < 0 || ballX > 490) play = false;
+            ball.style.left = ballX + "px";
+            ball.style.top = ballY + "px";
+
+            if((ballX + 10 > rX && ballX < rX + 10) && (ballY > rY && ballY < rY + 100) && speedX > 0){
+
+                speedX = -speedX;
+                if(!actGlass){
+                    glassY = Math.floor(Math.random() * 325);
+                    glass.style.backgroundColor = "lightblue";
+                    glass.style.left = glassX + "px";
+                    glass.style.top = glassY + "px";
+                    actGlass = true;
+                }
+
+            }
+            if((ballX + 10 > lX && ballX < lX + 10) && (ballY > lY && ballY < lY + 100) && speedX < 0){
+
+                speedX = -speedX;
+                if(!actGlass){
+                    glassY = Math.floor(Math.random() * 350);
+                    glass.style.backgroundColor = "lightblue";
+                    glass.style.left = glassX + "px";
+                    glass.style.top = glassY + "px";
+                    actGlass = true;
+                }
+
+            }
+
+            if((ballX + 10 > glassX && ballX < glassX + 20) && (ballY > glassY && ballY < glassY + 75) && actGlass){
+                score += 10;
+                scoreT.innerText = score;
+                glass.style.backgroundColor = "transparent";
+                actGlass = false;
+            }
+
+            if(upL && lY > 0) lY -= 5;
+            if(downL && lY < 300) lY += 5;
+            lPaddle.style.top = lY + "px";
+
+            if(upR && rY > 0) rY -= 5;
+            if(downR && rY < 300) rY += 5;
+            rPaddle.style.top = rY + "px";
+            
+            
+
+            frames = requestAnimationFrame(Gameplay);
+
+        }
+
+
+    </script>
 </body>
 </html>

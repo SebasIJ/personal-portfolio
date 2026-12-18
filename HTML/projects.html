@@ -64,14 +64,29 @@
             align-items: center;
             justify-content: center;
             border: 5px solid black;
+            cursor: pointer;
         }
         .projectPhoto > img{
             width: 400px;
             height: 225px;
             border: 5px solid black;
         }
-        #ProjectView{
+        #overlay {
             display: none;
+            position: fixed;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+        #ProjectView{
+            display: flex;
             border-radius: 15px;
             align-items: center;
             gap: 20px;
@@ -89,9 +104,10 @@
             color: black;
             margin-bottom: 30px;
         }
-        #repoLink, #gameplayLink{
+        #repoLink, #gameplayLink, #closeOverlay{
             padding: 10px;
             background-color: black;
+            color: white;
             border-radius: 15px;
             margin-right: 20px;
         }
@@ -150,7 +166,7 @@
             </div>
 
             <div class="projectPhoto" id="BattleTest">
-                <img src="Images/Projects/Battle Test.png" alt="Batle test Screenshot">
+                <img src="Images/Projects/Battle Test.png" alt="Battle test Screenshot">
                 <h3></h3>
             </div>
 
@@ -159,20 +175,147 @@
         </div>
     </div>
 
-    <div id="ProjectView">
-        <img src="Images/Projects/Dimensional Curse.png" alt="Selected project screenshot">
-        <div>
-            <h2 id="title">Dimensional Curse</h2>
-            <p id="description">A simple platforming game where the player is able to switch between a 2d and a 3d camera perspective</p>
-            <p id="engine">Made in: Unity</p>
-            <a href="" id="repoLink">Repository</a>
-            <a href="" id="gameplayLink">Gameplay</a>
+    <div id="overlay">
+        <div id="ProjectView">
+            <img src="Images/Projects/Dimensional Curse.png" alt="Selected project screenshot" id="screenshot">
+            <div>
+                <h2 id="title">Dimensional Curse</h2>
+                <p id="description">A simple platforming game where the player is able to switch between a 2d and a 3d camera perspective</p>
+                <p id="engine">Made in: Unity</p>
+                <a href="#" id="repoLink" target="_blank">Repository</a>
+                <a href="#" id="gameplayLink" target="_blank">Gameplay</a>
+                <button id="closeOverlay">Close</button>
+            </div>
         </div>
     </div>
     
-
     <footer>
         <p>Sebastian Igua Jimenez</p>
     </footer>
+
+    <script>
+
+        let HRL = document.getElementById("HomeRunLauncher");
+        let DC = document.getElementById("DimensionalCurse");
+        let Z03 = document.getElementById("Z03SCAPE");
+        let TB = document.getElementById("TimeBoom");
+        let RW = document.getElementById("RollingWare");
+        let CDC = document.getElementById("CMDCrawler");
+        let SQ = document.getElementById("ShopQuest");
+        let BT = document.getElementById("BattleTest");
+
+        let overlay = document.getElementById("overlay");
+        let btnRepo = document.getElementById("repoLink");
+        let btnGame = document.getElementById("gameplayLink");
+        let btnClose = document.getElementById("closeOverlay");
+        let pic = document.getElementById("screenshot");
+        let title = document.getElementById("title");
+        let desc = document.getElementById("description");
+        let eng = document.getElementById("engine");
+
+        HRL.addEventListener("mouseenter", function(){
+            HRL.querySelector("h3").innerText = "Home Run Launcher";
+        })
+        HRL.addEventListener("mouseleave", function(){
+            HRL.querySelector("h3").innerText = "";
+        })
+        HRL.addEventListener("click", function(){
+            overlay.style.display = "flex";
+            pic.src = "Images/Projects/Home Run Launcher.png";
+            title.innerText = "Home Run Launcher";
+            desc.innerText = "A score attack game with random modifiers where the player tries to build power and get a good angle to launch a baseball the furthest";
+            eng.innerText = "Made in: Godot";
+            btnRepo.innerText = "Not available";
+            btnRepo.href = "#";
+            btnGame.href = "https://youtu.be/VP7uO4gj8pY";
+            
+        })
+
+        DC.addEventListener("mouseenter", function(){
+            DC.querySelector("h3").innerText = "Dimensional Curse";
+        })
+        DC.addEventListener("mouseleave", function(){
+            DC.querySelector("h3").innerText = "";
+        })
+        DC.addEventListener("click", function(){
+            overlay.style.display = "flex";
+            pic.src = "Images/Projects/Dimensional Curse.png";
+            title.innerText = "Dimensional Curse";
+            desc.innerText = "A simple platforming game where the player is able to switch between a 2d and a 3d camera perspective";
+            eng.innerText = "Made in: Unity";
+            btnRepo.innerText = "Repository";
+            btnRepo.href = "https://github.com/SebasIJ/DCurse";
+            btnGame.href = "https://youtu.be/8i97jyRyLeQ";
+        })
+
+        Z03.addEventListener("mouseenter", function(){
+            Z03.querySelector("h3").innerText = "Z03SCAPE";
+        })
+        Z03.addEventListener("mouseleave", function(){
+            Z03.querySelector("h3").innerText = "";
+        })
+        Z03.addEventListener("click", function(){
+            overlay.style.display = "flex";
+            pic.src = "Images/Projects/Z03SCAPE.png";
+            title.innerText = "Z03SCAPE";
+            desc.innerText = "A difficult single level 2D platformer with slippery controls where the player is constantly being chased";
+            eng.innerText = "Made in: Unity";
+            btnRepo.innerText = "Repository";
+            btnRepo.href = "https://github.com/SebasIJ/ZoescapeRepo";
+            btnGame.href = "https://youtu.be/omGJI-gpa38";
+        })
+
+        TB.addEventListener("mouseenter", function(){
+            TB.querySelector("h3").innerText = "Time Boom";
+        })
+        TB.addEventListener("mouseleave", function(){
+            TB.querySelector("h3").innerText = "";
+        })
+        TB.addEventListener("click", function(){
+            overlay.style.display = "flex";
+            pic.src = "Images/Projects/Time Boom.png";
+            title.innerText = "Time Boom";
+            desc.innerText = "An adventure puzzle game with time sensitive levels based on different time periods";
+            eng.innerText = "Made in: Unity";
+            btnRepo.innerText = "Repository";
+            btnRepo.href = "https://github.com/SebasIJ/TimeProject";
+            btnGame.href = "https://youtu.be/KzGPF0OcCxI";
+        })
+
+        RW.addEventListener("mouseenter", function(){
+            RW.querySelector("h3").innerText = "Rolling Ware";
+        })
+        RW.addEventListener("mouseleave", function(){
+            RW.querySelector("h3").innerText = "";
+        })
+        RW.addEventListener("click", function(){
+            overlay.style.display = "flex";
+            pic.src = "Images/Projects/RollingWare.png";
+            title.innerText = "Rolling Ware";
+            desc.innerText = "A endless arcade-like game with multiple rapidfire minigames";
+            eng.innerText = "Made in: Unreal Engine";
+            btnRepo.innerText = "Repository";
+            btnRepo.href = "https://github.com/SebasIJ/RollingWare";
+            btnGame.href = "https://youtu.be/N_esys4FRFM";
+        })
+
+        CDC.addEventListener("mouseenter", function(){
+            CDC.querySelector("h3").innerText = "Console Dungeon Crawler";
+        })
+        CDC.addEventListener("mouseleave", function(){
+            CDC.querySelector("h3").innerText = "";
+        })
+        CDC.addEventListener("click", function(){
+            overlay.style.display = "flex";
+            pic.src = "Images/Projects/Dungeon Crawler.png";
+            title.innerText = "Console Dungeon Crawler";
+            desc.innerText = "A simple dungeon exploring game running entirely on the console";
+            eng.innerText = "Made in: Visual Studio Console App";
+            btnRepo.innerText = "Not available";
+            btnRepo.href = "#";
+            btnGame.href = "https://youtu.be/cHOghyU2Fs4";
+        })
+
+    </script>
 </body>
 </html>
