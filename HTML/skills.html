@@ -34,12 +34,12 @@
             display: flex;
             flex-direction: column;
             padding: 25px;
-            align-content: space-between;
-            justify-content: space-between;
+            /*align-content: space-between;
+            justify-content: space-between;*/
             background-color: black;
             border-radius: 10px;
             width: 10%;
-            gap: 20px;
+            gap: 40px;
             text-align: center;
         }
         h1, p, a{
@@ -100,6 +100,33 @@
             padding: 15px;
             color: black;
             border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            
+            .content{
+                align-self: center;
+                width: 90%;
+            }
+            .content > img{
+                display: none;
+            }
+            .main{
+                flex-direction: column;
+            }
+            nav{
+                flex-direction: row;
+                padding: 25px;
+                justify-content: space-between;
+                background-color: black;
+                border-radius: 10px;
+                width: 90%;
+                align-self: center;
+            }
+            nav > img{
+                display: none;
+            }
+
         }
     </style>
 </head>

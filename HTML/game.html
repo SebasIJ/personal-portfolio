@@ -105,6 +105,26 @@
             font-weight: bold;
             cursor: pointer;
         }
+        .notPlayable{
+            display: none;
+            padding: 25px;
+            background-color: rgb(19, 106, 80);
+            border-radius: 10px;
+            border: 20px solid rgb(33, 47, 48);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            
+            #rules, #game, #info{
+                display: none;
+            }
+            .notPlayable{
+                width: 100%;
+                display: block;
+                align-self: center;
+            }
+        }
     </style>
 </head>
 <body>
@@ -143,6 +163,10 @@
                 <p>Score: <span id="score">0</span></p>
                 <button onclick="Start()">Play</button><br>
                 <img src="Images/Site/BotSit.PNG" alt="Site mascot sitting">
+            </div>
+
+            <div class="notPlayable">
+                <h1>Not Available</h1>
             </div>
 
         </div>
