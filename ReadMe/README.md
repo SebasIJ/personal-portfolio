@@ -19,6 +19,6 @@ Game Page: A simple pong game meant for a single player where the player gains s
 
 Made using HTML, CSS, JavaScript and referencing material from the Internet Programming class
 
-Portfolio Link: https://github.com/SebasIJ/personal-portfolio
+Portfolio Repository Link: https://github.com/SebasIJ/personal-portfolio
 
 Site Link: https://sebasij.github.io/personal-portfolio/
